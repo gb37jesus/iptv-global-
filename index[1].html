@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPTV Global - Acesso</title>
+  <style>
+    body {
+      background-color: #111;
+      color: white;
+      font-family: sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+    .login, .painel {
+      max-width: 500px;
+      margin: 40px auto;
+      background: #222;
+      padding: 20px;
+      border-radius: 12px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background: #333;
+      color: white;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+    .canal {
+      padding: 10px;
+      background: #333;
+      margin: 8px 0;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="login" id="loginBox">
+    <h2>Login IPTV Global</h2>
+    <input id="email" type="email" placeholder="Email" />
+    <input id="senha" type="password" placeholder="Senha" />
+    <button onclick="login()">Entrar</button>
+    <p style="margin-top:10px; font-size: 14px; color: #aaa;">Conta de teste: teste@iptv.com / 123456</p>
+    <p id="erro" style="color:red"></p>
+  </div>
+
+  <div class="painel" id="painel" style="display:none">
+    <h2>Bem-vindo ao IPTV Global</h2>
+    <p><b>Validade:</b> <span id="validade"></span></p>
+    <h3>Canais disponíveis:</h3>
+    <div class="canal">Globo HD <button onclick="assistir('https://example.com/globo')">Assistir</button></div>
+    <div class="canal">SBT HD <button onclick="assistir('https://example.com/sbt')">Assistir</button></div>
+    <div class="canal">Record HD <button onclick="assistir('https://example.com/record')">Assistir</button></div>
+  </div>
+
+  <script>
+    const contaTeste = {
+      email: "teste@iptv.com",
+      senha: "123456",
+      validade: new Date(Date.now() + 24 * 60 * 60 * 1000) // 1 dia
+    };
+
+    function login() {
+      const email = document.getElementById("email").value;
+      const senha = document.getElementById("senha").value;
+      const erro = document.getElementById("erro");
+
+      if (email === contaTeste.email && senha === contaTeste.senha) {
+        const agora = new Date();
+        if (agora > contaTeste.validade) {
+          erro.textContent = "Conta expirada.";
+          return;
+        }
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("painel").style.display = "block";
+        document.getElementById("validade").textContent = contaTeste.validade.toLocaleString();
+      } else {
+        erro.textContent = "Login inválido.";
+      }
+    }
+
+    function assistir(link) {
+      alert("Simulação: Abrindo stream em " + link);
+    }
+  </script>
+</body>
+</html>
